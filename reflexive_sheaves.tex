@@ -1,0 +1,258 @@
+% ============================================================
+%  Appendix: The S2 Condition and Reflexive Sheaves
+% ============================================================
+
+These notes collect the basic theory of Serre's $S_2$ condition, its role in
+the Hartogs extension theorem, and the equivalence between reflexivity and
+$S_2$ on normal schemes.  The main application is to reflexive differentials
+$\Omega^{[p]}_X = (\Omega^p_X)^{\vee\vee}$ and to the comparison of
+differentials on a quotient stack with those on its coarse moduli space.
+
+% ------------------------------------------------------------
+\subsection*{Serre's conditions}
+
+Let $X$ be a Noetherian scheme and $\cF$ a coherent $\cO_X$-module.  Recall
+that the \emph{depth} of $\cF$ at a point $x \in X$ is the length of a maximal
+$\cF_x$-regular sequence in the maximal ideal $\fm_x \subset \cO_{X,x}$,
+or equivalently the smallest integer $i$ such that
+$\operatorname{Ext}^i_{\cO_{X,x}}(\kappa(x), \cF_x) \neq 0$.
+
+\begin{definition}
+  Let $X$ be a Noetherian scheme and $\cF$ a coherent $\cO_X$-module.
+  We say $\cF$ satisfies \emph{Serre's condition $S_k$} (for $k \geq 0$) if
+  \[
+    \operatorname{depth}(\cF_x) \geq \min(k,\, \dim \cO_{X,x})
+  \]
+  for every $x \in X$.  In particular, $S_1$ says $\cF$ has no embedded
+  associated primes (no nonzero local section is killed by a single
+  non-zerodivisor), and $S_2$ says in addition that
+  $\operatorname{depth}(\cF_x) \geq 2$ at every point with
+  $\dim \cO_{X,x} \geq 2$.  We say $X$ is $S_k$ if $\cO_X$ satisfies $S_k$.
+\end{definition}
+
+\begin{remark}
+  By Serre's criterion for normality, a Noetherian scheme $X$ is normal if
+  and only if it satisfies $R_1 + S_2$, where $R_k$ denotes regularity in
+  codimension $k$: $\cO_{X,x}$ is a regular local ring for all $x$ of
+  codimension $\leq k$.  In particular:
+  \begin{itemize}
+    \item $X$ is reduced iff $X$ satisfies $R_0 + S_1$;
+    \item $X$ is normal iff $X$ satisfies $R_1 + S_2$.
+  \end{itemize}
+\end{remark}
+
+% ------------------------------------------------------------
+\subsection*{The Hartogs extension property}
+
+Let $Z \subset X$ be a closed subscheme of codimension $\geq 2$ and
+$j \colon U = X \setminus Z \hookrightarrow X$ the open immersion.  For any
+coherent sheaf $\cF$ on $X$ there is a natural restriction map
+\[
+  \cF \longrightarrow j_*(\cF|_U).
+\]
+
+\begin{theorem}
+  \label{thm:S2-Hartogs}
+  Let $X$ be a Noetherian scheme and $\cF$ a coherent sheaf on $X$.
+  \begin{enumerate}
+    \item The map $\cF \to j_*(\cF|_U)$ is injective if and only if $\cF$
+      satisfies $S_1$.
+    \item The map $\cF \to j_*(\cF|_U)$ is an isomorphism if and only if
+      $\cF$ satisfies $S_2$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+  The sheaf $j_*(\cF|_U)$ is not coherent in general; the content of (2) is
+  that when $\cF$ already satisfies $S_2$ it coincides with this pushforward,
+  and coherence is preserved.  In particular an $S_2$ coherent sheaf is
+  entirely determined by its restriction to any open set whose complement has
+  codimension $\geq 2$.
+\end{remark}
+
+As a special case of Theorem~\ref{thm:S2-Hartogs} applied to $\cF = \cO_X$
+on a normal scheme (which is $S_2$), we recover:
+
+\begin{theorem}[Algebraic Hartogs]
+  Let $X$ be a normal Noetherian scheme and $U \subseteq X$ an open subscheme
+  with $\operatorname{codim}(X \setminus U) \geq 2$.  Then the restriction map
+  \[
+    \Gamma(X, \cO_X) \xrightarrow{\;\sim\;} \Gamma(U, \cO_X)
+  \]
+  is an isomorphism.  Equivalently, for a normal Noetherian domain $A$,
+  \[
+    A \;=\; \bigcap_{\operatorname{ht}(\fp) = 1} A_{\fp},
+  \]
+  where the intersection runs over all height-$1$ primes.
+\end{theorem}
+
+\begin{proof}
+  Injectivity is clear since $U$ is dense.  For surjectivity, let
+  $f \in \Gamma(U, \cO_X)$.  The locus where $f$ fails to extend is closed of
+  codimension $\geq 2$, hence contains no height-$1$ prime.  Since $A$ is
+  normal it equals the intersection of its localizations at height-$1$ primes,
+  so $f \in A$.
+\end{proof}
+
+% ------------------------------------------------------------
+\subsection*{Reflexive sheaves}
+
+\begin{definition}
+  Let $X$ be a Noetherian scheme and $\cF$ a coherent $\cO_X$-module.
+  The \emph{dual} of $\cF$ is
+  \[
+    \cF^\vee := \cHom_{\cO_X}(\cF, \cO_X).
+  \]
+  There is a natural evaluation map $\iota \colon \cF \to (\cF^\vee)^\vee$.
+  We say $\cF$ is \emph{reflexive} if $\iota$ is an isomorphism.
+\end{definition}
+
+\begin{proposition}
+  \label{prop:reflexive-basic}
+  Let $X$ be a locally Noetherian scheme. Then:
+  \begin{enumerate}
+    \item Every locally free sheaf is reflexive.
+    \item $\cF^\vee$ is always reflexive (duals are reflexive).
+    \item If $\cF$ is reflexive and $U \subseteq X$ is open with
+      $\operatorname{codim}(X \setminus U) \geq 2$, then
+      $\cF(X) \xrightarrow{\sim} \cF(U)$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (1) Locally $\cF \cong \cO_X^n$, and $\cHom(\cO_X^n, \cO_X) \cong \cO_X^n$,
+  so the double dual is again $\cO_X^n$ and $\iota$ is the identity.
+  (2) Applying $(-)^\vee$ to $\iota \colon \cF \to \cF^{\vee\vee}$ and using
+  naturality of evaluation, one checks that the two maps
+  $\cF^\vee \rightrightarrows \cF^{\vee\vee\vee}$ are mutually inverse, so
+  $\cF^\vee$ is reflexive.
+  (3) Since $\cF$ is reflexive it satisfies $S_2$ (Theorem~\ref{thm:S2-reflexive}
+  below), so $\cF \cong j_*(\cF|_U)$ by Theorem~\ref{thm:S2-Hartogs}(2), giving
+  $\cF(X) \cong \cF(U)$.
+\end{proof}
+
+% ------------------------------------------------------------
+\subsection*{$S_2$ and reflexivity}
+
+\begin{theorem}
+  \label{thm:S2-reflexive}
+  Let $X$ be a normal Noetherian scheme and $\cF$ a coherent $\cO_X$-module.
+  Then $\cF$ is reflexive if and only if $\cF$ is torsion-free and satisfies
+  $S_2$.
+\end{theorem}
+
+\begin{proof}
+  We proceed in three steps.
+
+  \smallskip\noindent\textit{Step~1: The double dual $\cF^{\vee\vee}$ always
+  satisfies $S_2$.}
+  Applying $\cHom(-,\cO_X)$ to a regular sequence in $\cO_{X,x}$ and using
+  the depth lemma for $\operatorname{Hom}$ shows that
+  $\operatorname{depth}(\cF^\vee_x) \geq \min(2,\dim\cO_{X,x})$ whenever
+  $\cO_{X,x}$ has depth $\geq 2$.  Since $X$ is normal (hence $S_2$) this
+  holds at every $x$, so $\cF^\vee$ and hence $\cF^{\vee\vee}$ satisfy $S_2$.
+
+  \smallskip\noindent\textit{Step~2: Torsion-free and $S_2$ implies reflexive.}
+  The evaluation map $\iota \colon \cF \to \cF^{\vee\vee}$ is injective
+  because $\cF$ is torsion-free (the kernel of $\iota$ is always a torsion
+  subsheaf).  Let $\cQ = \cF^{\vee\vee}/\cF$ be the cokernel.  At a
+  codimension-$1$ point $x$, normality gives that $\cO_{X,x}$ is a DVR; a
+  torsion-free module over a DVR is free, and a surjection of free modules of
+  the same rank is an isomorphism, so $\cQ_x = 0$.  At a codimension-$\geq 2$
+  point $x$, the depth sequence for $0 \to \cF_x \to \cF^{\vee\vee}_x \to
+  \cQ_x \to 0$ gives $\operatorname{depth}(\cQ_x) \geq 1$ (since both flanking
+  terms have depth $\geq 2$); but every nonzero module has an associated prime
+  at which depth is $0$, so $\cQ_x = 0$.  Hence $\cQ = 0$ and $\iota$ is an
+  isomorphism.
+
+  \smallskip\noindent\textit{Step~3: Reflexive implies torsion-free and $S_2$.}
+  If $\cF \cong \cF^{\vee\vee}$ then $\cF$ is torsion-free (any
+  $\cHom(-,\cO_X)$ is torsion-free) and satisfies $S_2$ by Step~1.
+\end{proof}
+
+\begin{remark}
+  The proof shows that normality plays two distinct roles: the $R_1$ part
+  (regularity in codimension $1$) kills the codimension-$1$ obstruction by
+  providing DVRs, while the $S_2$ part of $\cO_X$ underpins the depth
+  argument in Steps~1 and~2.
+\end{remark}
+
+\begin{corollary}
+  On a regular scheme, every reflexive sheaf is locally free.
+\end{corollary}
+
+% ------------------------------------------------------------
+\subsection*{Uniqueness of reflexive extensions}
+
+The Hartogs property and reflexivity together imply that a reflexive sheaf on
+a normal scheme is uniquely determined by its values on any open set with
+codimension-$\geq 2$ complement.
+
+\begin{theorem}
+  Let $X$ be a normal Noetherian scheme, $Z \subset X$ closed of codimension
+  $\geq 2$, and $j \colon U = X \setminus Z \hookrightarrow X$.  If $\cF$
+  and $\cG$ are reflexive coherent sheaves on $X$ with
+  $\cF|_U \cong \cG|_U$, then $\cF \cong \cG$.
+\end{theorem}
+
+\begin{proof}
+  Since $\cF$ and $\cG$ are reflexive they satisfy $S_2$, so
+  $\cF \cong j_*(\cF|_U)$ and $\cG \cong j_*(\cG|_U)$ by
+  Theorem~\ref{thm:S2-Hartogs}(2).  An isomorphism
+  $\phi \colon \cF|_U \xrightarrow{\sim} \cG|_U$ pushes forward to
+  $j_*\phi \colon j_*(\cF|_U) \xrightarrow{\sim} j_*(\cG|_U)$,
+  and composing with the identifications above gives
+  $\cF \xrightarrow{\sim} \cG$.
+\end{proof}
+
+This result is used in practice as follows: to identify two reflexive sheaves
+on a normal scheme it suffices to produce an isomorphism on any open subset
+whose complement has codimension $\geq 2$.
+
+% ------------------------------------------------------------
+\subsection*{Examples}
+
+\begin{example}[$S_2$ without $R_1$: nodal cubic]
+  Let $C \colon y^2 = x^2(x+1) \subset \AA^2$ be the nodal cubic and set
+  $X = C \times \AA^1$.  The node $p = (0,0)$ is a non-regular point, so
+  $X$ fails $R_1$ along $\{p\} \times \AA^1$; in particular $X$ is not
+  normal.  Nevertheless $X$ satisfies $S_2$: the local ring of $C$ at the node
+  is isomorphic to $k[s,t]_\fm/(st)$, which is Cohen--Macaulay of
+  dimension $1$ (the element $s+t$ is a non-zerodivisor), so at any point of
+  the node line the local ring of $X$ has depth $2 = \dim$.  By
+  Theorem~\ref{thm:S2-Hartogs}, Hartogs holds on $X$: any regular function on
+  the complement of a codimension-$2$ closed subset extends.  Normality is not
+  necessary.
+\end{example}
+
+\begin{example}[$R_1$ without $S_2$: Hartogs fails]
+  Let $L_1 = V(x_1, x_2)$ and $L_2 = V(x_3, x_4)$ be two coordinate copies of
+  $\AA^2$ inside $\AA^4$, and set $X = L_1 \cup L_2$.  The two
+  planes meet only at the origin.  Away from the origin $X$ is smooth, and the
+  singular locus $\{0\}$ has codimension $2$ in the surface $X$, so $X$
+  satisfies $R_1$.
+
+  At the origin, $x_1 + x_3$ is a non-zerodivisor in $\cO_{X,0}$.  In the
+  quotient $\cO_{X,0}/(x_1 + x_3)$, one has $x_1^2 = x_1 x_2 = x_1 x_4 = 0$,
+  so every element of the maximal ideal annihilates $x_1 \neq 0$; depth drops
+  to $0$.  Hence $\operatorname{depth}(\cO_{X,0}) = 1 < 2 = \dim \cO_{X,0}$
+  and $S_2$ fails.
+
+  Hartogs fails: the function $f$ equal to $1$ on $L_1 \setminus \{0\}$ and $0$
+  on $L_2 \setminus \{0\}$ is regular on $X \setminus \{0\}$, while $\{0\}$
+  has codimension $2$ in $X$.  Any extension $\tilde{f}$ would satisfy
+  $\tilde{f}(0) = 1$ (from $L_1$) and $\tilde{f}(0) = 0$ (from $L_2$),
+  a contradiction.  Thus $R_1$ alone does not imply Hartogs.
+\end{example}
+
+% ------------------------------------------------------------
+\subsection*{Reflexive differentials}
+
+% Connection back to the main text: \Omega^{[p]}_X = (\Omega^p_X)^{\vee\vee}.
+% On a normal variety X, the reflexive hull of the Kahler differentials agrees
+% with the pushforward of the smooth differentials from any smooth open with
+% codimension >= 2 complement (e.g. removing the singular locus).
+% Example: on the A_1 quotient surface, both the pushforward of differentials
+% from the quotient stack and the reflexive hull of Omega^1_X are reflexive,
+% they agree on the smooth locus (complement of the isolated singular point,
+% codimension 2), so by the uniqueness theorem above they are globally isomorphic.

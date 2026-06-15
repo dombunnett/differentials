@@ -1,0 +1,219 @@
+\subsection{Local rings and the tangent space}
+
+Let $X$ be a scheme and $x \in X$ a point. The local ring $\cO_{X,x}$ has maximal ideal $\fm_x$. The \emph{cotangent space} at $x$ is
+\[
+\fm_x/\fm_x^2,
+\]
+and the \emph{tangent space} is
+\[
+T_xX:=\Hom_{\kappa(x)}(\fm_x/\fm_x^2,\kappa(x)).
+\]
+
+\subsubsection*{Example: a hypersurface}
+
+Let
+\[
+X=V(f)\subset \AA_k^n=\Spec k[x_1,\dots,x_n]
+\]
+be the hypersurface defined by a polynomial $f$, and let
+\[
+x=(a_1,\dots,a_n)\in X(k).
+\]
+We compute $T_xX$.
+
+Set
+\[
+y_i:=x_i-a_i.
+\]
+Then the maximal ideal of $\cO_{\AA^n,x}$ is
+\[
+\fm=(y_1,\dots,y_n),
+\]
+and the local ring of $X$ at $x$ is
+\[
+\cO_{X,x}\cong \cO_{\AA^n,x}/(f).
+\]
+Its maximal ideal is therefore
+\[
+\fm_x=\fm/(f).
+\]
+
+We want to understand
+\[
+\fm_x/\fm_x^2.
+\]
+Since $\fm_x=\fm/(f)$, we get
+\[
+\fm_x/\fm_x^2
+\cong
+\frac{\fm/(f)}{\fm^2+(f)/(f)}
+\cong
+\frac{\fm}{\fm^2+(f)}.
+\]
+Thus the only thing we need to understand is what relation the equation $f=0$ imposes in $\fm/\fm^2$.
+
+Now expand $f$ at the point $x$. Since $f(a_1,\dots,a_n)=0$, the constant term vanishes, so modulo $\fm^2$ we have
+\[
+f \equiv \sum_{i=1}^n \frac{\partial f}{\partial x_i}(x)\, y_i \pmod{\fm^2}.
+\]
+Indeed, all terms of degree at least $2$ in the variables $y_1,\dots,y_n$ lie in $\fm^2$.
+
+Therefore, in the quotient $\fm/\fm^2$, the class of $f$ gives the single linear relation
+\[
+\sum_{i=1}^n \frac{\partial f}{\partial x_i}(x)\, \overline{y_i}=0.
+\]
+So
+\[
+\fm_x/\fm_x^2
+\cong
+\frac{\bigoplus_{i=1}^n k\,\overline{y_i}}
+{\left\langle \sum_{i=1}^n \frac{\partial f}{\partial x_i}(x)\,\overline{y_i}\right\rangle}.
+\]
+
+Dualising, we obtain
+\[
+T_xX
+=
+\left\{(v_1,\dots,v_n)\in k^n \ \middle|\ 
+\sum_{i=1}^n \frac{\partial f}{\partial x_i}(x)\,v_i=0\right\}.
+\]
+
+\subsection*{A concrete example}
+
+Let
+\[
+X=V(x^2+y^2-1)\subset \AA_k^2.
+\]
+Take the point $p=(1,0)$.
+
+We write
+\[
+u=x-1,\qquad v=y.
+\]
+Then the defining equation becomes
+\[
+(1+u)^2+v^2-1=2u+u^2+v^2.
+\]
+Modulo $(u,v)^2$, this is just
+\[
+2u.
+\]
+Hence in $\fm_p/\fm_p^2$ we get the relation
+\[
+2\overline{u}=0.
+\]
+If $\operatorname{char}(k)\neq 2$, this means $\overline{u}=0$, so
+\[
+\fm_p/\fm_p^2\cong k\overline{v},
+\qquad
+T_pX\cong k.
+\]
+Thus the tangent space is one-dimensional, as expected for a smooth curve.
+
+Equivalently, using the formula above,
+\[
+\nabla (x^2+y^2-1)=(2x,2y),
+\]
+so at $(1,0)$ the tangent space is
+\[
+T_pX=\{(a,b)\in k^2\mid 2a=0\}.
+\]
+If $\operatorname{char}(k)\neq 2$, this is
+\[
+T_pX=\{(0,b)\mid b\in k\},
+\]
+the vertical tangent line.
+
+\subsection{Derivations and the tangent space}
+
+Let $X$ be a scheme over a field $k$ and let $x \in X$. 
+
+\begin{definition}
+A $k$-derivation at $x$ is a $k$-linear map
+\[
+D : \cO_{X,x} \to \kappa(x)
+\]
+satisfying the Leibniz rule
+\[
+D(fg)=f(x)D(g)+g(x)D(f).
+\]
+\end{definition}
+
+\begin{definition}
+The tangent space at $x$ is
+\[
+T_xX := \Der_k(\cO_{X,x},\kappa(x)).
+\]
+\end{definition}
+
+\begin{remark}
+The target $\kappa(x)$ is viewed as an $\cO_{X,x}$-module via evaluation $f \mapsto f(x)$.
+The Leibniz rule reflects the fact that $D$ only detects first-order behaviour.
+\end{remark}
+
+\subsubsection*{From derivations to $\fm_x/\fm_x^2$}
+
+Let $D \in \Der_k(\cO_{X,x},\kappa(x))$. If $f,g \in \fm_x$, then $f(x)=g(x)=0$, so
+\[
+D(fg)=0.
+\]
+Thus $D$ vanishes on $\fm_x^2$ and induces a $\kappa(x)$-linear map
+\[
+\overline{D} : \fm_x/\fm_x^2 \to \kappa(x).
+\]
+
+\subsubsection*{From $\fm_x/\fm_x^2$ to derivations}
+
+Conversely, let
+\[
+\lambda : \fm_x/\fm_x^2 \to \kappa(x)
+\]
+be a $\kappa(x)$-linear map. For $f \in \cO_{X,x}$, define
+\[
+D(f):=\lambda(f-f(x) \bmod \fm_x^2).
+\]
+Then $f-f(x) \in \fm_x$, so this is well-defined. A direct computation shows that $D$ satisfies the Leibniz rule.
+
+\subsection*{Conclusion}
+
+These constructions are inverse to each other, giving a canonical isomorphism
+\[
+\Der_k(\cO_{X,x},\kappa(x))
+\cong
+\Hom_{\kappa(x)}(\fm_x/\fm_x^2,\kappa(x)).
+\]
+
+\subsubsection*{Example: affine space}
+
+Let $X=\AA_k^n=\Spec k[x_1,\dots,x_n]$ and $x=(a_1,\dots,a_n)$. Set $y_i=x_i-a_i$.
+
+Then $\fm_x=(y_1,\dots,y_n)$ and $\fm_x/\fm_x^2$ has basis $\overline{y_1},\dots,\overline{y_n}$.
+
+Let $D \in \Der_k(\cO_{X,x},k)$. Then $D$ is determined by its values on the generators:
+\[
+D(y_i)=v_i \in k.
+\]
+
+Now let $f \in k[x_1,\dots,x_n]$. Writing $f$ in terms of the $y_i$, we can expand:
+\[
+f = f(x) + \sum_i \frac{\partial f}{\partial x_i}(x)\, y_i + (\text{terms in } \fm_x^2).
+\]
+
+Applying $D$, the quadratic terms vanish, so
+\[
+D(f) = \sum_i \frac{\partial f}{\partial x_i}(x)\, v_i.
+\]
+
+Thus derivations are in bijection with vectors $(v_1,\dots,v_n)\in k^n$, and
+\[
+T_x\AA^n \cong k^n.
+\]
+
+\begin{remark}
+This recovers the usual formula: a tangent vector acts on functions by directional derivative.
+\end{remark}
+
+\subsection{}
+
+\subsection{}
+

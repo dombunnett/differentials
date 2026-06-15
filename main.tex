@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Packages ---
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{graphicx}
+\usepackage{faktor}
+\usepackage{xcolor}
+\usepackage{tikz-cd}
+\usepackage[hidelinks]{hyperref}
+
+\linespread{1.3}
+
+% --- Theorem environments ---
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Highlighting for TODOs ---
+\newcommand{\red}[1]{\colorbox{red!20}{\textcolor{red}{#1}}}
+
+% --- Blackboard bold ---
+\renewcommand{\AA}{\mathbb{A}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\Gm}{\mathbb{G}_m}      % multiplicative group
+\newcommand{\Ga}{\mathbb{G}_a}      % additive group
+
+\newcommand{\fm}{\mathfrak m}
+\newcommand{\fp}{\mathfrak p}
+
+% --- Calligraphic ---
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cHom}{\mathcal{H}om}
+
+% --- Decorated variants ---
+\newcommand{\PPt}{\widetilde{\mathbb{P}}}
+\newcommand{\Vt}{\widetilde{V}}
+\newcommand{\Uh}{\widehat{U}}
+\renewcommand{\P}{\mathbf{P}}       % stacky weighted projective space
+
+
+% --- Differential ---
+\renewcommand{\d}{\mathrm{d}}
+
+% --- Lie algebra ---
+\newcommand{\lie}{\operatorname{Lie}}
+
+% --- Operators ---
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Der}{Der}
+
+
+\title{Notes on Differentials in Algebraic Geometry}
+\author{Dominic Bunnett}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+
+\section{Introduction}
+%\input{}
+
+\section{Differential Geometry}
+%\input{}
+
+\section{The Zariski Tangent Space}
+\input{tangent_space.tex}
+
+\section{K\"ahler Differentials}
+\input{cotangent_bundle.tex}
+
+% --------------------------------------------------------------------
+% Appendix
+% --------------------------------------------------------------------
+\appendix
+
+\section{The $S_2$ Condition and Reflexive Sheaves}
+\input{reflexive_sheaves.tex}
+
+% --------------------------------------------------------------------
+% Bibliography
+% --------------------------------------------------------------------
+
+\bibliographystyle{alpha}
+\bibliography{bib}
+
+\end{document}
